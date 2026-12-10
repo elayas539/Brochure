@@ -3103,7 +3103,7 @@ html[data-teclado] .indicador-vista { transition: none; }
      después queda quieta: no hay bucles que distraigan mientras se lee;
    · al pasar el puntero, la flecha baja 3 px (la distancia de las demás flechas) y el círculo se rellena apenas;
      al presionar, el círculo se comprime;
-   · el botón «Ver los talleres» de la portada apunta hacia abajo, porque lleva más abajo en la misma página;
+   · el botón «Inscríbete en los talleres» de la portada apunta hacia abajo, porque lleva más abajo en la misma página;
    · con movimiento reducido la señal está, quieta, y solo cambian colores. */
 
 /* ---- puntas redondas ---- */
@@ -3220,12 +3220,49 @@ html[data-buttons="block"] { --r-btn: 999px; }
   .logos-organizan .logo-ddcd { height: 46px; }
 }
 
+/* ---------------------------------------------------------------- v9: la portada invita a inscribirse (09-12-2026)
+   El botón principal dice «Inscríbete en los talleres» (sigue bajando a la lista: la inscripción es en cada taller) y una
+   línea bajo los botones explica cómo: cada taller tiene su propio botón «Inscribirme». Mismo color del texto de la portada,
+   un poco más suave; «Inscribirme» en negrita, porque es la palabra que la persona va a buscar en las tarjetas. */
+/* En el código la nota sigue al botón principal (un lector de pantalla la lee justo después de él); desde tablet
+   se ve bajo los dos botones, a lo ancho de la fila. */
+.hero .hero__nota { margin: 0; max-width: 62ch; font-size: var(--t-small); line-height: 1.5;
+  color: color-mix(in oklab, currentColor 84%, transparent); text-wrap: pretty; }
+.hero .btn-row > .hero__nota { flex-basis: 100%; }
+/* cuando los dos botones caben en una línea, la nota va debajo de ambos; si la fila se parte, queda pegada al botón
+   principal (orden del código). La fila de botones mide su propio ancho para decidirlo. */
+@media (min-width: 640px) {
+  .hero .btn-row { container-type: inline-size; }
+  @container (min-width: 570px) { .hero .btn-row > .hero__nota { order: 3; } }
+}
+.hero .hero__nota b { font-weight: 700; color: currentColor; }
+/* la línea nueva no debe empujar la señal para bajar fuera de la primera pantalla:
+   - celular: la ilustración baja de 34 a 30 % del alto, la nota va centrada bajo los botones (que también lo están)
+     y la señal pierde el aire de arriba, que ahora da la nota;
+   - tablet y notebook bajos: la franja de datos se acerca al texto */
+@media (max-width: 639px) {
+  .hero--photo { --photo: 30svh; }
+  .hero .hero__nota { max-width: none; text-align: center; text-wrap: balance; padding-inline: var(--s-2); }
+  .hero__senal { padding-top: var(--s-3); }
+}
+@media (min-width: 640px) and (max-height: 800px) {
+  .hero--photo[data-calm="left"] .hero__facts { margin-top: var(--s-5); }
+}
+/* el botón ancho del cierre dice ahora «Inscríbete en los talleres»: en celular baja un poco la letra y, en los más
+   angostos, el texto puede ir en dos líneas en vez de salirse de la pantalla */
+@media (max-width: 639px) {
+  .closing__cta .btn--xl.btn--wide { font-size: 20px; padding-inline: var(--s-5); }
+}
+@media (max-width: 379px) {
+  .closing__cta .btn--xl.btn--wide { white-space: normal; text-wrap: balance; text-align: left; line-height: 1.15; gap: var(--s-3); }
+}
+
 </style>
 </head>
 <body>
 <!-- v5 (pedido del cliente): la entrada de la portada se ve siempre: espera a que la portada esté a la vista (en una vista previa
      que carga oculta o en una pestaña de fondo ocurría sin que nadie la viera), no se pierde en equipos lentos y, con
-     «reducir movimiento», se hace solo con opacidad. La entrada es propia de la página (js_taste_v6.js); la del kit queda apagada.
+     «reducir movimiento», se hace solo con opacidad. La entrada es propia de la página (js_taste_v9.js); la del kit queda apagada.
      v4 (pedido del cliente): señal para bajar en la portada (su flecha baja dos veces al final de la entrada y queda quieta)
      y botones con puntas redondas: lo que se pulsa es píldora, lo que contiene es tarjeta.
      v2 de la versión taste (pedido del cliente, por sobre las reglas de la skill):
@@ -3253,7 +3290,7 @@ html[data-buttons="block"] { --r-btn: 999px; }
       <div class="nav__item"><a class="nav__link" href="#participar">Requisitos</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="#oferta">Ver los talleres</a>
+      <a class="btn btn--primary" href="#oferta">Inscríbete</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -3272,12 +3309,13 @@ html[data-buttons="block"] { --r-btn: 999px; }
         <h1 id="hero-h">Talleres de formación docente</h1>
         <p class="hero__lead" id="hero-lead"></p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="#oferta">Ver los talleres<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--primary" href="#oferta">Inscríbete en los talleres<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <p class="hero__nota" id="hero-nota">La inscripción es por taller: usa el botón «<b>Inscribirme</b>» de cada uno.</p>
           <button type="button" class="btn btn--secondary" id="descargar-pdf" data-pdf hidden>Descargar la oferta en PDF<small class="pdf-peso"></small></button>
         </div>
       </div>
       <dl class="hero__facts" id="hero-facts"></dl>
-      <!-- señal para bajar: repite el destino del botón «Ver los talleres», por eso queda fuera del orden del teclado
+      <!-- señal para bajar: repite el destino del botón «Inscríbete en los talleres», por eso queda fuera del orden del teclado
            y de los lectores de pantalla (el botón ya lo ofrece); con el puntero o el dedo lleva a los talleres -->
       <a class="hero__senal" href="#oferta" tabindex="-1" aria-hidden="true">
         <span class="hero__senal-texto" id="senal-texto">Desliza para ver los talleres</span>
@@ -3353,7 +3391,7 @@ html[data-buttons="block"] { --r-btn: 999px; }
         <h2 id="close-h"><span id="cierre-titulo">Talleres del ciclo</span></h2>
         <p id="cierre-linea"></p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#oferta">Ver los talleres<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="#oferta">Inscríbete en los talleres<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <section class="unidades" aria-label="Unidades que organizan y participan">
@@ -3406,7 +3444,7 @@ QGSJOQdIaDQ4D0jGK3ABkFhoLgJS0Ba8AtQKETwCagwBPAFqEyKwjrXzBN4A6mAteNY+ugCeAcQv
 7RlClhz4AGhYXT4CWkUEQQFaUgSMDasDQSBAa22EwKhRFCAYQEcqQrCATkeE4BiMMULwgM6pAIHh
 6byFEAGd1xaiAvQqRIiMOgoaIgF6EwJEzSCOAaIBDKQQGNHBKwMMyRAVQfSA0SJCDIDRo4cYgZTm
 Rxh/ykb/X7/8Ap3ueXValPDgzaCXl2Xeq4ryfzPo9rL+/5wNehn8vr71E6wPyrzXG/zfCPo5rOeT
-rCyL4bCAtfOyHPTOh1kJl7Be9PJRlT+EzlqZZ9WgGK1nVQ4P1n8mRQ5JRXQqKP1Ppf6h1D+a+5j4
+rCyL4bCAtfOyHPTOh1kJl7Be9PJRlT+EzlqZZ9WgGK1nVQ4P1n8mRQ5JRVLKa/1Ppf6h1D+a+5j4
 ST7Ky6z8d3Gcl1X27yobDvMyn6yOL+FfD8b94+aHD/pfDx9C52V++bEo+xN40Nz5ExwX5VmWWEx8
 /ASbWdkrYJyVGQwzeHyej7LEZG+Q/cQv9hA6m0X/Ni63yqJ/3stLeLDzbpB1ttY34AxteAidnfOj
 P/NeBQ9+FfagV5yNh3mVQT8fQm/QGxYsr4bHn6GXDfNRPysHBVzC8aB3mk1gXJRQ5Wf/XQ162UPo
@@ -3477,7 +3515,7 @@ l94l4QXOrwJYDptoa592ZyYXYEVqBYYIIdyMSk0v78rk5qv80mpvpPS89jYfle8SpzzOGltcztiS
 H0161uCkC+ykK2klkqQ45Rx4DOAVghH/T8kcUMxSixkGG8DLOKPnmpwyUZK6GjKY4K2TXojDZFou
 uGmPwxgInLUH23RUOH+3JJ/G9qITuCk5YgvU8qltz1kx30OeSQmaF8E0fZBYOwoLGrl8JbcofVBB
 c21xqckYQUvJUH5/OXJePrWz0SmGW516FXJN2dr4k2shT9IFIuneJnszKZENiZJEf8L6Old+4TKr
-jv2VSt7Pcm1UEbNY1P8Da+/dXQplbmRzdHJlYW0KZW5kb2JqCjEwMSAwIG9iago8PCAvRmlsdGVy
+jv2VSt7Pcm1UEbNY1P8DfnXdVwplbmRzdHJlYW0KZW5kb2JqCjEwMSAwIG9iago8PCAvRmlsdGVy
 IC9GbGF0ZURlY29kZSAvTGVuZ3RoIDIxNjIgPj4Kc3RyZWFtCnicvVpZj9zGEX6fX8HnAO6t+wAE
 Ad5DQh5s2NYCzmuwkYUEkAyt5P8fcHj1DtkzHMWxBEgrtrq76qvrqyILcR5/ddBB912p/ulJ3dPH
 w+dDv0Kq0DEDdM/vD7/+rft0+HzggqTHfctPTx8PBZG9KxDGXUGg7pe33erZ84fDzVvuPnw53Pz4
@@ -15581,8 +15619,8 @@ znmju3gS0zPdRfs54CTC8979ZncxkiL7FuVdAZRLxgUE3Y1guxF8N0L0J+13lYvyUK7wNsvDNu9d
 /clJjyuTbj/6bKrm+f7kpP8VYko7Av4f8gprtQplbmRzdHJlYW0KZW5kb2JqCjIwMzcgMCBvYmoK
 PDwgL1R5cGUgL1hSZWYgL0xlbmd0aCA0MzcgL0ZpbHRlciAvRmxhdGVEZWNvZGUgL0RlY29kZVBh
 cm1zIDw8IC9Db2x1bW5zIDUgL1ByZWRpY3RvciAxMiA+PiAvVyBbIDEgMyAxIF0gL0luZm8gMiAw
-IFIgL1Jvb3QgOTAgMCBSIC9TaXplIDIwMzggL0lEIFs8ZDlkNGQ2MWI1ZGZhZjVlZGFhNDk0M2Y5
-ODhjZThjMTk+PGQ5ZDRkNjFiNWRmYWY1ZWRhYTQ5NDNmOTg4Y2U4YzE5Pl0gPj4Kc3RyZWFtCnic
+IFIgL1Jvb3QgOTAgMCBSIC9TaXplIDIwMzggL0lEIFs8MjQ2ZWYzODkyYmNjZTAxNzM4NzVlMzAy
+NDk1MDAwZjI+PDI0NmVmMzg5MmJjY2UwMTczODc1ZTMwMjQ5NTAwMGYyPl0gPj4Kc3RyZWFtCnic
 7dXNK0RRGMfxc87MZmbhZSLyErMaLCSKEAuahdCwmTRFYsMCDaMkUVKa8q4momujadYWKFEoIbFR
 trJQdpJYIPqdP8DqWf6m27fnPnNvd/PpXqPwM1qpdNs3ZbDQLCvQX+XbcYxSnmO4qhxTRrn2U5jN
 OarP7GwPVyc6FLanXmWUzo4qo7+jHTTJCpp0Jw5gsucJxioPoasqF22Ko+VX2DcVYG61VhsC9t9l
@@ -17294,7 +17332,7 @@ cnR4cmVmCjY5NDUzNAolJUVPRgo=
 
     function correr() {
       var h1 = hero.querySelector('h1');
-      var pasos = [hero.querySelector('.hero__lead')].concat($$('.hero .btn-row > *'), [hero.querySelector('.hero__facts')])
+      var pasos = [hero.querySelector('.hero__lead')].concat($$('.hero .btn-row > *'), [hero.querySelector('.hero__facts')])   // v9: la nota de inscripción va en la fila de botones
         .filter(function (el) { return el && !el.hidden && getComputedStyle(el).display !== 'none'; });
       var mascaras = reducido ? null : enmascarar(h1);
       hero.setAttribute('data-entrada', 'entrando');   // la ilustración empieza a asentarse en el mismo cuadro
@@ -17349,7 +17387,7 @@ cnR4cmVmCjY5NDUzNAolJUVPRgo=
   })();
 
   /* ---------- De la portada a los talleres ----------
-     Con el puntero o el dedo, el botón «Ver los talleres» y la señal para bajar llevan a los talleres con un
+     Con el puntero o el dedo, el botón «Inscríbete en los talleres» y la señal para bajar llevan a los talleres con un
      desplazamiento suave de una pantalla: se ve que los talleres están más abajo. Con teclado (clic sin puntero)
      o con movimiento reducido, el salto es inmediato y lo hace el navegador (como cualquier enlace interno). */
   $$('.hero a[href="#oferta"]').forEach(function (a) {
